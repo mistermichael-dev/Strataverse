@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://f023f1fhx6us"]
 
 [ext_resource type="Script" uid="uid://de3s8ibdj82yq" path="res://scripts/FreeCam.cs" id="1_ee82y"]
-[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed Scenes/level.tscn" id="1_i4apy"]
-[ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed Scenes/player.tscn" id="1_y0j8c"]
-[ext_resource type="PackedScene" uid="uid://dcwrksmgobcdm" path="res://Packed Scenes/Inventory.tscn" id="2_hrvfb"]
+[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed_Scenes/level.tscn" id="1_i4apy"]
+[ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed_Scenes/player.tscn" id="1_y0j8c"]
+[ext_resource type="PackedScene" uid="uid://dcwrksmgobcdm" path="res://Packed_Scenes/Inventory.tscn" id="2_hrvfb"]
 [ext_resource type="Script" uid="uid://cb66b5vn1tpee" path="res://scripts/ThirdPersoncam.cs" id="2_xnuh7"]
-[ext_resource type="PackedScene" uid="uid://bevw8rv4ue68y" path="res://Packed Scenes/f_3_menue.tscn" id="3_tcx0i"]
+[ext_resource type="PackedScene" uid="uid://bevw8rv4ue68y" path="res://Packed_Scenes/f_3_menue.tscn" id="3_tcx0i"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_go51g"]
 
@@ -26,7 +26,7 @@ glow_enabled = true
 [node name="world_movement" type="Node3D" unique_id=1936302934]
 
 [node name="Level" parent="." unique_id=1548811079 instance=ExtResource("1_i4apy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.893593, -38.584194, -5.916172)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9987335, -26.31799, -5.960554)
 
 [node name="free_cam" type="Camera3D" parent="." unique_id=705996327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7092, 7.2859683, 5.474152)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://difki8343uecl"]
+
+[ext_resource type="Script" uid="uid://cfqhox8qc07rg" path="res://scripts/Player.cs" id="1_xrrm5"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_go51g"]
+height = 1.8554688
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7koog"]
+height = 1.8
+radius = 0.45
+
+[node name="Player" type="CharacterBody3D" unique_id=325547175]
+script = ExtResource("1_xrrm5")
+StandCameraHeight = 1.4
+CrouchCameraHeight = 0.7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1130669938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.072265625, 0)
+mesh = SubResource("CapsuleMesh_go51g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=596726410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010487586, -0.09301758, -0.0031275451)
+shape = SubResource("CylinderShape3D_7koog")
+
+[node name="head" type="Node3D" parent="." unique_id=1228148104]
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=284166638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.021967411, 0.07869089)
+current = true

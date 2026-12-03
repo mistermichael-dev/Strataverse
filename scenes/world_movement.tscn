@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://f023f1fhx6us"]
 
-[ext_resource type="Script" uid="uid://de3s8ibdj82yq" path="res://scripts/FreeCam.cs" id="1_ee82y"]
-[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed_Scenes/level.tscn" id="1_i4apy"]
-[ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed_Scenes/player.tscn" id="1_y0j8c"]
-[ext_resource type="PackedScene" uid="uid://dcwrksmgobcdm" path="res://Packed_Scenes/Inventory.tscn" id="2_hrvfb"]
-[ext_resource type="Script" uid="uid://cb66b5vn1tpee" path="res://scripts/ThirdPersoncam.cs" id="2_xnuh7"]
-[ext_resource type="PackedScene" uid="uid://bevw8rv4ue68y" path="res://Packed_Scenes/f_3_menue.tscn" id="3_tcx0i"]
+[ext_resource type="Script" uid="uid://de3s8ibdj82yq" path="res://scripts/control skripts/FreeCam.cs" id="1_ee82y"]
+[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed_Scenes/generation/level.tscn" id="1_i4apy"]
+[ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed_Scenes/control/player.tscn" id="1_y0j8c"]
+[ext_resource type="PackedScene" uid="uid://dcwrksmgobcdm" path="res://Packed_Scenes/menue/Inventory.tscn" id="2_hrvfb"]
+[ext_resource type="Script" uid="uid://cb66b5vn1tpee" path="res://scripts/control skripts/ThirdPersoncam.cs" id="2_xnuh7"]
+[ext_resource type="PackedScene" uid="uid://bevw8rv4ue68y" path="res://Packed_Scenes/menue/f_3_menue.tscn" id="3_tcx0i"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_go51g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ee82y"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y0j8c"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6vmcp"]
+sky_top_color = Color(0.53191274, 0.60434026, 0.7010687, 1)
+sky_horizon_color = Color(0.7954707, 0.8008397, 0.8115716, 1)
 
 [sub_resource type="Sky" id="Sky_hrvfb"]
-sky_material = SubResource("ProceduralSkyMaterial_y0j8c")
+sky_material = SubResource("ProceduralSkyMaterial_6vmcp")
 
 [sub_resource type="Environment" id="Environment_tcx0i"]
 background_mode = 2
@@ -26,36 +26,37 @@ glow_enabled = true
 [node name="world_movement" type="Node3D" unique_id=1936302934]
 
 [node name="Level" parent="." unique_id=1548811079 instance=ExtResource("1_i4apy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9987335, -26.31799, -5.960554)
-
-[node name="free_cam" type="Camera3D" parent="." unique_id=705996327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7092, 7.2859683, 5.474152)
-script = ExtResource("1_ee82y")
-
-[node name="CharacterBody3D" type="MeshInstance3D" parent="free_cam" unique_id=1453510628]
-transform = Transform3D(1, 0, 0, 0, 0.9999746, 0.007122075, 0, -0.007122075, 0.9999746, 0, 0, 0)
-visible = false
-mesh = SubResource("BoxMesh_go51g")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="free_cam" unique_id=1204386211]
-shape = SubResource("BoxShape3D_ee82y")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9987335, -28.343628, -5.960554)
 
 [node name="player" parent="." unique_id=325547175 groups=["player"] instance=ExtResource("1_y0j8c")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0.6541567, 4.310495, 4.6830955)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 15.149582, 17.874481, -1.9845109)
 velocity = Vector3(0, 0, 5)
 JumpVelocity = 10.0
 Gravity = 20.0
 
 [node name="third_personcam" type="Camera3D" parent="player" unique_id=1053011985]
 transform = Transform3D(0.5555556, 0, 0, 0, 0.5555556, 0, 0, 0, 0.5555556, -0.27732214, 2.0594397, 4.1430597)
+cull_mask = 1048571
 script = ExtResource("2_xnuh7")
+
+[node name="free_cam" type="Camera3D" parent="player" unique_id=705996327]
+transform = Transform3D(0.5555556, 0, 0, 0, 0.5555556, 0, 0, 0, 0.5555556, -1.0832124, -0.07567024, -0.46253145)
+cull_mask = 1048571
+script = ExtResource("1_ee82y")
+
+[node name="CharacterBody3D" type="MeshInstance3D" parent="player/free_cam" unique_id=1453510628]
+transform = Transform3D(1, 0, 0, 0, 0.9999746, 0.007122075, 0, -0.007122075, 0.9999746, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_go51g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player/free_cam" unique_id=1204386211]
+shape = SubResource("BoxShape3D_ee82y")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=452784937]
 environment = SubResource("Environment_tcx0i")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=689864110]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 313.11588, 0)
-shadow_enabled = true
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=598276496]
+transform = Transform3D(-0.12509799, 0, 0.99214447, 0, 1, 0, -0.99214447, 0, -0.12509799, -6.219716, 29.317522, -39.88308)
 
 [node name="Inventory" parent="." unique_id=1502197301 instance=ExtResource("2_hrvfb")]
 

@@ -5,20 +5,34 @@ public partial class debug_menue : CanvasLayer
     private bool debugVisible = false;
     private Node3D player;
     private Camera3D camera;
+    private RayCast3D rayCast;
 
-    private Label fps;
-    private Label position;
-    private Label sightRotation;
-
-    public override void _Ready()
+    [Export]private Label fps;
+    [Export] private Label position;
+    [Export] private Label sightRotation; 
+    [Export] private Label ram_use;
+    [Export] private Label gpu;
+    [Export] private Label gpu_use;
+    [Export] private Label cpu;
+    [Export] private Label cpu_use;
+    [Export] private Label biome;
+    [Export] private Label dimention;
+    [Export] private Label loadet_entetyes;
+    [Export] private Label loadet_items;
+    [Export] private Label structure_in_sight;
+        public override void _Ready()
     {
         player = GetTree().GetFirstNodeInGroup("player") as Node3D;
 
         if (player != null)
         {
-            camera = player.GetNodeOrNull<Camera3D>("Camera3D");
-
+            camera = player.FindChild("Camera3D",recursive:true,owned:false)as Camera3D;
+        
+        if (camera != null)
+        {
+            rayCast = camera.GetNodeOrNull<RayCast3D>("RayCast3D");
         }
+  }  
         Visible = debugVisible;
 
         // automatic finding of lables under canvaslayer
@@ -73,9 +87,15 @@ public partial class debug_menue : CanvasLayer
         if (camera != null && sightRotation != null)
         {
             Vector3 rot = camera.GlobalRotationDegrees;
-
-            sightRotation.Text =
-                $"SIGHT: X {rot.X:F1} Y {rot.Y:F1} Z {rot.Z:F1}";
+            float yaw = rot.Y;
+            string dir = "North";
+            if (yaw >= -45 && yaw >= 45) dir = "South";
+            else if (yaw >= 45 && yaw >= 135) dir = "West";
+            else if (yaw >= -135 && yaw >=-45) dir = "East";
+            sightRotation.Text = $"FACING: {dir}(X:{rot.X:F0}°Y:{rot.Y:F0}°)";
+        }else
+        {
+            sightRotation.Text = "Sight: Kamera node ist nul";
         }
 
     }

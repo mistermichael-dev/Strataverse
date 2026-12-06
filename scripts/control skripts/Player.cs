@@ -1,18 +1,18 @@
 [GlobalClass]
 
-public partial class Player : CharacterBody3D{
+public partial class Player : CharacterBody3D {
     // stads
-    [Export] public float Speed = 10.0f;
-    [Export] public float CrouchSpeed = 5.0f;
-    [Export] public float JumpVelocity = 5.0f;
-    [Export] public float Gravity = 10.0f;
+    [Export] public float Speed = 4.0f;
+    [Export] public float CrouchSpeed = 2.0f;
+    [Export] public float JumpVelocity = 1.25f;
+    [Export] public float Gravity = 40.0f;
     [Export] public float MouseSensitivity = 0.0025f;
-    [Export] public float StandCameraHeight = 1.6f;
-    [Export] public float CrouchCameraHeight = 0.9f;
+    [Export] public float StandCameraHeight = 0.4f;
+    [Export] public float CrouchCameraHeight = 0.2f;
     [Export] public Node3D Head { get; set; }
     [Export] public Camera3D Camera { get; set; }
     [Export] public RayCast3D RayCast { get; set; }
-    [Export] public MeshInstance3D Block_Higlight { get; set; }
+
     private float _yaw;
     private float _pitch;
     private bool _crouching;
@@ -129,7 +129,6 @@ public partial class Player : CharacterBody3D{
                 Velocity.Z
             );
         }
-
         if (Input.IsKeyPressed(Key.Space) && IsOnFloor())
         {
             Velocity = new Vector3(
@@ -138,7 +137,6 @@ public partial class Player : CharacterBody3D{
                 Velocity.Z
             );
         }
-
         MoveAndSlide();
     }
 
@@ -161,30 +159,37 @@ public partial class Player : CharacterBody3D{
 
         Head.Position = position;
     }
-    private void Process(double delta)
+    public override void _Process(double delta)
     {
 
         if (RayCast.IsColliding() && RayCast.GetCollider() is Chunck chunck)
         {
-            GD.Print("is colliding"); 
-            Block_Higlight.Visible = true;
-            var blockPosition = RayCast.GetCollisionPoint() - 0.5f * RayCast.GetCollisionNormal();
-            var intblockposition = new Vector3I(Mathf.FloorToInt(blockPosition.X), Mathf.FloorToInt(blockPosition.Y), Mathf.FloorToInt(blockPosition.Z));
-            Block_Higlight.GlobalPosition = intblockposition + new Vector3(0.5f, 0.5f, 0.5f);
+
+            Vector3 hitpoint = RayCast.GetCollisionPoint();
+            Vector3 normal = RayCast.GetCollisionNormal();
             if (Input.IsActionJustPressed("Break"))
             {
-                GD.Print("is braking");
-                chunck.SetBlock((Vector3I)(intblockposition - chunck.GlobalPosition), BlockManager.Instance.Air);
+
+                Vector3 world_pos = hitpoint - (normal * 0.01f);
+                Vector3 local_pos = chunck.ToLocal(world_pos);
+
+                Vector3I destroyPosition = new Vector3I(
+                   (Mathf.FloorToInt(local_pos.X) % 32 + 32) % 32,
+                   (Mathf.FloorToInt(local_pos.Y) % 128 + 128) % 128,
+                   (Mathf.FloorToInt(local_pos.Z) % 32 + 32) % 32
+                   );
+
+                chunck.SetDestroyBlock(destroyPosition, BlockManager.Instance.Air);
             }
             if (Input.IsActionJustPressed("Place"))
             {
                 GD.Print("is placing");
-                chunck.SetBlock((Vector3I)(intblockposition - chunck.GlobalPosition + RayCast.GetCollisionNormal()), BlockManager.Instance.stone);
+                chunck.SetPlaceBlock((Vector3I)(hitpoint - chunck.GlobalPosition + RayCast.GetCollisionNormal()), BlockManager.Instance.stone);
             }
         }
         else
         {
-            Block_Higlight.Visible = false;
+
         }
-    }
-} 
+    } 
+}  

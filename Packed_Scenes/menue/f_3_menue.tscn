@@ -2,8 +2,21 @@
 
 [ext_resource type="Script" uid="uid://buge1tylxba00" path="res://scripts/menu scripts/debug_menue.cs" id="1_ipae2"]
 
-[node name="f3_menue" type="CanvasLayer" unique_id=1598294689]
+[node name="f3_menue" type="CanvasLayer" unique_id=1598294689 node_paths=PackedStringArray("fps", "position", "sightRotation", "ram_use", "gpu", "gpu_use", "cpu", "cpu_use", "biome", "dimention", "loadet_entetyes", "loadet_items", "structure_in_sight")]
 script = ExtResource("1_ipae2")
+fps = NodePath("left margin/PanelContainer/VBoxContainer/fps")
+position = NodePath("left margin/PanelContainer/VBoxContainer/position")
+sightRotation = NodePath("left margin/PanelContainer/VBoxContainer/sight_rotation")
+ram_use = NodePath("left margin/PanelContainer/VBoxContainer/ram_use")
+gpu = NodePath("left margin/PanelContainer/VBoxContainer/gpu")
+gpu_use = NodePath("left margin/PanelContainer/VBoxContainer/gpu_use")
+cpu = NodePath("left margin/PanelContainer/VBoxContainer/cpu")
+cpu_use = NodePath("left margin/PanelContainer/VBoxContainer/cpu_use")
+biome = NodePath("left margin/PanelContainer/VBoxContainer/biome")
+dimention = NodePath("left margin/PanelContainer/VBoxContainer/dimention")
+loadet_entetyes = NodePath("left margin/PanelContainer/VBoxContainer/loadet_entetyes")
+loadet_items = NodePath("left margin/PanelContainer/VBoxContainer/loadet_items")
+structure_in_sight = NodePath("right margin/PanelContainer/VBoxContainer/structure_in_sight")
 
 [node name="left margin" type="MarginContainer" parent="." unique_id=503150373]
 custom_minimum_size = Vector2(200, 200)
@@ -26,6 +39,7 @@ layout_mode = 2
 
 [node name="sight_rotation" type="Label" parent="left margin/PanelContainer/VBoxContainer" unique_id=1338141587]
 layout_mode = 2
+text = "FACING:North"
 
 [node name="ram_use" type="Label" parent="left margin/PanelContainer/VBoxContainer" unique_id=272661044]
 layout_mode = 2

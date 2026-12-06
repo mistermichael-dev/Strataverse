@@ -26,7 +26,7 @@ glow_enabled = true
 [node name="world_movement" type="Node3D" unique_id=1936302934]
 
 [node name="Level" parent="." unique_id=1548811079 instance=ExtResource("1_i4apy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9987335, -28.343628, -5.960554)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -28, -6)
 
 [node name="player" parent="." unique_id=325547175 groups=["player"] instance=ExtResource("1_y0j8c")]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 15.149582, 17.874481, -1.9845109)

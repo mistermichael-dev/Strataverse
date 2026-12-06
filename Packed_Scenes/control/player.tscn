@@ -9,22 +9,13 @@ height = 1.8554688
 radius = 0.45
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8x66s"]
-transparency = 1
-albedo_color = Color(1, 1, 0.3372549, 0.6392157)
-
-[sub_resource type="BoxMesh" id="BoxMesh_go51g"]
-material = SubResource("StandardMaterial3D_8x66s")
-size = Vector3(1.05, 1.05, 1.05)
-
-[node name="Player" type="CharacterBody3D" unique_id=325547175 node_paths=PackedStringArray("Head", "Camera", "RayCast", "Block_Higlight")]
+[node name="Player" type="CharacterBody3D" unique_id=325547175 node_paths=PackedStringArray("Head", "Camera", "RayCast")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99542236, 0)
 collision_layer = 2
 script = ExtResource("1_xrrm5")
 Head = NodePath("head")
 Camera = NodePath("head/Camera3D")
 RayCast = NodePath("head/Camera3D/RayCast3D")
-Block_Higlight = NodePath("Block_Higlight")
 
 [node name="body" type="MeshInstance3D" parent="." unique_id=1130669938]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, -0.072265625, 0)
@@ -38,7 +29,7 @@ shape = SubResource("CapsuleShape3D_aglge")
 [node name="head" type="Node3D" parent="." unique_id=1228148104]
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=284166638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38986742, 0.07869089)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02507186, 0.07869089)
 cull_mask = 1048573
 current = true
 
@@ -46,7 +37,30 @@ current = true
 target_position = Vector3(0, 0, -5)
 collide_with_areas = true
 
-[node name="Block_Higlight" type="MeshInstance3D" parent="." unique_id=952945871]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 1.5847425, 0, -0.9681032)
-layers = 1021
-mesh = SubResource("BoxMesh_go51g")
+[node name="croshair" type="CanvasLayer" parent="." unique_id=345400218]
+scale = Vector2(0.6, 0.6)
+transform = Transform2D(0.6, 0, 0, 0.6, 0, 0)
+
+[node name="crosshairUI" type="Control" parent="croshair" unique_id=1575119443]
+layout_mode = 3
+anchor_right = 1.7
+anchor_bottom = 1.7
+offset_left = -0.18005371
+offset_right = -0.3840332
+offset_bottom = 0.15466309
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="croshair/crosshairUI" unique_id=2075520032]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2

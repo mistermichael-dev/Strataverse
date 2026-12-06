@@ -1,12 +1,12 @@
 
 public partial class Chunck : StaticBody3D{
     // exported variables
-    [Export] public CollisionShape3D CollisionShape { get; set; }
-    [Export] public MeshInstance3D MeshInstance { get; set; }
+    [Export] public CollisionShape3D collisionShape { get; set; }
+    [Export] public MeshInstance3D meshInstance { get; set; }
     [Export]FastNoiseLite Noise {  get; set; }
     //chunk size x/y= 32 bloks z=1024 bloks +896to -128 max hill hight +755   
     public static Vector3I dimensions = new Vector3I(32, 128, 32);
-
+   
     public static readonly Vector3I[] Vertices ={
     new Vector3I(0, 0, 0),
     new Vector3I(1, 0, 0),
@@ -36,7 +36,8 @@ public partial class Chunck : StaticBody3D{
     }
     //genrates blocks
     public void Generate(){
-        
+        _surfaceTool.Clear();
+        _surfaceTool.Begin(Mesh.PrimitiveType.Triangles);
         for (int x = 0; x < dimensions.X; x++){
             for (int y = 0; y < dimensions.Y; y++) {
                 for (int z = 0; z < dimensions.Z; z++){
@@ -58,19 +59,28 @@ public partial class Chunck : StaticBody3D{
         }
     }
     //shows Blocks
-    public void Update(){
+    public void Update()
+    {
+        _surfaceTool.Clear();
         _surfaceTool.Begin(Mesh.PrimitiveType.Triangles);
-        for (int x = 0; x < dimensions.X; x++){
-            for (int y = 0; y < dimensions.Y; y++){
-                for (int z = 0; z < dimensions.Z; z++){
+        for (int x = 0; x < dimensions.X; x++)
+        {
+            for (int y = 0; y < dimensions.Y; y++)
+            {
+                for (int z = 0; z < dimensions.Z; z++)
+                {
                     CreateBlockMesh(new Vector3I(x, y, z));
                 }
             }
         }
         _surfaceTool.SetMaterial(BlockManager.Instance.ChunkMaterial);
-        var mesh =_surfaceTool.Commit();
-        MeshInstance.Mesh = mesh;
-        CollisionShape.Shape = mesh.CreateTrimeshShape();
+        var mesh = _surfaceTool.Commit();
+        GD.Print($"Chunk {Name} Update aufgrufen.Mesh vertices:{mesh.GetFaces().Length}");
+        meshInstance.Mesh = mesh;
+        if (collisionShape != null && mesh != null)
+        {
+            collisionShape.Shape = mesh.CreateTrimeshShape();
+        }
     }
     private void CreateBlockMesh(Vector3I blockPosition){
         var block = _blocks[blockPosition.X,blockPosition.Y,blockPosition.Z];
@@ -123,9 +133,37 @@ public partial class Chunck : StaticBody3D{
         if (blockPosition.Z < 0 || blockPosition.Z >= dimensions.Z) return true;
         return _blocks[blockPosition.X, blockPosition.Y, blockPosition.Z] == BlockManager.Instance.Air;
     }
-    public void SetBlock(Vector3I blockPosition, Block block) {
+    //destroys Blocks
+    public void SetDestroyBlock(Vector3I blockPosition, Block block)
+    {
+        if (blockPosition.X < 0 || blockPosition.X >= dimensions.X ||
+            blockPosition.Y < 0 || blockPosition.Y >= dimensions.Y ||
+            blockPosition.Z < 0 || blockPosition.Z >= dimensions.Z)
+        {
+            return;
+        }
+     
         _blocks[blockPosition.X, blockPosition.Y, blockPosition.Z] = block;
         Update();
+       
+    }
+    //sets Blocks
+public void SetPlaceBlock(Vector3I blockPosition, Block block){
+        if (blockPosition.X < 0 || blockPosition.X >= dimensions.X ||
+           blockPosition.Y < 0 || blockPosition.Y >= dimensions.Y ||
+           blockPosition.Z < 0 || blockPosition.Z >= dimensions.Z)
+        {
+            return;
+        }
+    
+        Block targetblock= _blocks[blockPosition.X, blockPosition.Y, blockPosition.Z];
+        if (targetblock != BlockManager.Instance.Air && targetblock != null) {
+            return;
+        }
+        GD.Print("set block wird auf grufen");
+            _blocks[blockPosition.X, blockPosition.Y, blockPosition.Z] = block;
+            Update();
+            GD.Print(" Sucsess bpb " + blockPosition);
     }
 
 }

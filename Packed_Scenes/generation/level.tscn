@@ -41,7 +41,7 @@ grass = SubResource("Resource_logik")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.032207, 0, 0)
 
 [node name="chunk3" parent="." unique_id=131900937 instance=ExtResource("2_nfavy")]
-transform = Transform3D(0.9999858, 0, -0.005323623, 0, 1, 0, 0.005323623, 0, 0.9999858, 30, 0, -32)
+transform = Transform3D(0.9999858, 0, -0.005323623, 0, 1, 0, 0.005323623, 0, 0.9999858, 32.21483, 0, -32)
 
 [node name="chunk4" parent="." unique_id=408515749 instance=ExtResource("2_nfavy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31.861498)

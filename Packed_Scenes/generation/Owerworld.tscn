@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://0mnceepfbpxc"]
+
+[ext_resource type="Script" uid="uid://cp4vohmv16ddk" path="res://scripts/generation scripts/Render.cs" id="1_prhmo"]
+[ext_resource type="Script" uid="uid://dydn06r3q4b43" path="res://scripts/generation scripts/BlockManager.cs" id="1_t8jij"]
+[ext_resource type="Script" uid="uid://byubmp8gwcmkx" path="res://scripts/generation scripts/Block.cs" id="2_endaq"]
+[ext_resource type="PackedScene" uid="uid://buga25sq5t1xq" path="res://Packed_Scenes/generation/chunk.tscn" id="2_nfavy"]
+[ext_resource type="Texture2D" uid="uid://847o5ueth25e" path="res://sprites/Ower_World_blocks/stone(with tools)/stone.png.jpg" id="3_7koog"]
+[ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed_Scenes/control/player.tscn" id="3_prhmo"]
+[ext_resource type="Texture2D" uid="uid://c6ed1nhsugydq" path="res://sprites/Ower_World_blocks/dirt/dirt.jpg" id="4_fev3u"]
+[ext_resource type="Texture2D" uid="uid://bfrrj546qfqqk" path="res://sprites/Ower_World_blocks/dirt/plains_biome/grass_block.png" id="5_gbn8j"]
+
+[sub_resource type="Resource" id="Resource_jvtv3"]
+script = ExtResource("2_endaq")
+metadata/_custom_type_script = "uid://byubmp8gwcmkx"
+
+[sub_resource type="Resource" id="Resource_u8ihe"]
+script = ExtResource("2_endaq")
+Texture = ExtResource("3_7koog")
+metadata/_custom_type_script = "uid://byubmp8gwcmkx"
+
+[sub_resource type="Resource" id="Resource_dc5pe"]
+script = ExtResource("2_endaq")
+Texture = ExtResource("4_fev3u")
+metadata/_custom_type_script = "uid://byubmp8gwcmkx"
+
+[sub_resource type="Resource" id="Resource_logik"]
+script = ExtResource("2_endaq")
+Texture = ExtResource("5_gbn8j")
+metadata/_custom_type_script = "uid://byubmp8gwcmkx"
+
+[sub_resource type="Resource" id="Resource_q8mub"]
+script = ExtResource("2_endaq")
+metadata/_custom_type_script = "uid://byubmp8gwcmkx"
+
+[node name="Overworld" type="Node3D" unique_id=1548811079]
+
+[node name="Render" type="Node" parent="." unique_id=698554818]
+script = ExtResource("1_prhmo")
+ChunckScene = ExtResource("2_nfavy")
+Renderdistance = 2
+PlayerScene = ExtResource("3_prhmo")
+metadata/_custom_type_script = "uid://cp4vohmv16ddk"
+
+[node name="Block_manager" type="Node" parent="." unique_id=739002111]
+script = ExtResource("1_t8jij")
+Air = SubResource("Resource_jvtv3")
+stone = SubResource("Resource_u8ihe")
+dirt = SubResource("Resource_dc5pe")
+grass = SubResource("Resource_logik")
+Wood = SubResource("Resource_q8mub")

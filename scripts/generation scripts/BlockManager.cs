@@ -7,6 +7,7 @@ public partial class BlockManager : Node
     [Export] public Block stone { get; set; }
     [Export] public Block dirt { get; set; }
     [Export] public Block grass { get; set; }
+    [Export] public Block Wood { get; set; }
     private readonly Dictionary<Texture2D, Vector2I> _atlaslookup = new();
     private int _gridWiht = 4;
     private int _gridHight;

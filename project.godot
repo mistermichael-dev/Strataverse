@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Strataverse"
+config/name="Realistic craft"
 config/tags=PackedStringArray("main_projeckt")
 run/main_scene="uid://ddvy3gfnf7yv"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
@@ -27,7 +27,7 @@ window/stretch/aspect="expand"
 
 [dotnet]
 
-project/assembly_name="Strataverse"
+project/assembly_name="Realistic craft"
 
 [editor]
 

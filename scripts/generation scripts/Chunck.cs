@@ -1,4 +1,3 @@
-
 public partial class Chunck : StaticBody3D{
     // exported variables
     [Export] public CollisionShape3D collisionShape { get; set; }
@@ -75,7 +74,7 @@ public partial class Chunck : StaticBody3D{
         }
         _surfaceTool.SetMaterial(BlockManager.Instance.ChunkMaterial);
         var mesh = _surfaceTool.Commit();
-        GD.Print($"Chunk {Name} Update aufgrufen.Mesh vertices:{mesh.GetFaces().Length}");
+   
         meshInstance.Mesh = mesh;
         if (collisionShape != null && mesh != null)
         {

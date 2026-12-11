@@ -9,18 +9,17 @@ public partial class Player : CharacterBody3D {
     [Export] public float MouseSensitivity = 0.0025f;
     [Export] public float StandCameraHeight = 0.4f;
     [Export] public float CrouchCameraHeight = 0.2f;
-    [Export] public Node3D Head { get; set; }
     [Export] public Camera3D Camera { get; set; }
+    [Export] public Node3D Head { get; set; }
     [Export] public RayCast3D RayCast { get; set; }
-
     private float _yaw;
     private float _pitch;
     private bool _crouching;
     //mause controll
     public override void _Ready()
     {
-        Head = GetNode<Node3D>("head");
-        Camera = GetNode<Camera3D>("head/Camera3D");
+
+        
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
 

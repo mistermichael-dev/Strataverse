@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://f023f1fhx6us"]
 
 [ext_resource type="Script" uid="uid://de3s8ibdj82yq" path="res://scripts/control skripts/FreeCam.cs" id="1_ee82y"]
-[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed_Scenes/generation/level.tscn" id="1_i4apy"]
+[ext_resource type="PackedScene" uid="uid://0mnceepfbpxc" path="res://Packed_Scenes/generation/Owerworld.tscn" id="1_i4apy"]
 [ext_resource type="PackedScene" uid="uid://difki8343uecl" path="res://Packed_Scenes/control/player.tscn" id="1_y0j8c"]
 [ext_resource type="PackedScene" uid="uid://dcwrksmgobcdm" path="res://Packed_Scenes/menue/Inventory.tscn" id="2_hrvfb"]
 [ext_resource type="Script" uid="uid://cb66b5vn1tpee" path="res://scripts/control skripts/ThirdPersoncam.cs" id="2_xnuh7"]
@@ -15,21 +15,20 @@
 sky_top_color = Color(0.53191274, 0.60434026, 0.7010687, 1)
 sky_horizon_color = Color(0.7954707, 0.8008397, 0.8115716, 1)
 
-[sub_resource type="Sky" id="Sky_hrvfb"]
+[sub_resource type="Sky" id="Sky_i4apy"]
 sky_material = SubResource("ProceduralSkyMaterial_6vmcp")
 
 [sub_resource type="Environment" id="Environment_tcx0i"]
 background_mode = 2
-sky = SubResource("Sky_hrvfb")
+sky = SubResource("Sky_i4apy")
 glow_enabled = true
 
 [node name="world_movement" type="Node3D" unique_id=1936302934]
 
-[node name="Level" parent="." unique_id=1548811079 instance=ExtResource("1_i4apy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -28, -6)
+[node name="Overworld" parent="." unique_id=1548811079 instance=ExtResource("1_i4apy")]
 
-[node name="player" parent="." unique_id=325547175 groups=["player"] instance=ExtResource("1_y0j8c")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 15.149582, 17.874481, -1.9845109)
+[node name="player" parent="." unique_id=325547175 instance=ExtResource("1_y0j8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 102.99155, 0)
 velocity = Vector3(0, 0, 5)
 JumpVelocity = 10.0
 Gravity = 20.0

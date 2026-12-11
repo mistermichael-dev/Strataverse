@@ -9,12 +9,12 @@ height = 1.8554688
 radius = 0.45
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" unique_id=325547175 node_paths=PackedStringArray("Head", "Camera", "RayCast")]
+[node name="Player" type="CharacterBody3D" unique_id=325547175 node_paths=PackedStringArray("Camera", "Head", "RayCast") groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99542236, 0)
 collision_layer = 2
 script = ExtResource("1_xrrm5")
-Head = NodePath("head")
 Camera = NodePath("head/Camera3D")
+Head = NodePath("head")
 RayCast = NodePath("head/Camera3D/RayCast3D")
 
 [node name="body" type="MeshInstance3D" parent="." unique_id=1130669938]

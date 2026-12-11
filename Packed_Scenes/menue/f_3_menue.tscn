@@ -39,7 +39,7 @@ layout_mode = 2
 
 [node name="sight_rotation" type="Label" parent="left margin/PanelContainer/VBoxContainer" unique_id=1338141587]
 layout_mode = 2
-text = "FACING:North"
+text = "FACING:"
 
 [node name="ram_use" type="Label" parent="left margin/PanelContainer/VBoxContainer" unique_id=272661044]
 layout_mode = 2

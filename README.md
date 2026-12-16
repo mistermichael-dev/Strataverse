@@ -51,7 +51,7 @@ A voxel/terrain game built in **Godot** using **C#**.
 ### Menu & System
 * **Inventory:** `E`
 * **Pause:** `Esc`
-* **Debug / Console / Fullscreen:** `F3`
+* **Debug:** `F3`
 
 ## License
 

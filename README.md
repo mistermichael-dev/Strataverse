@@ -45,8 +45,8 @@ A voxel/terrain game built in **Godot** using **C#**.
 
 ### Camera & Interaction
 * **Look Around:** `Mouse Movement`
-* **Break Block / Primary Action:** `Left Mouse`
-* **Place Block / Secondary Action:** `Right Mouse`
+* **Break Block:** `Left Mouse`
+* **Place Block:** `Right Mouse`
 
 ### Menu & System
 * **Inventory:** `E`
